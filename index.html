@@ -54,7 +54,7 @@ h1{font-size:clamp(1.8rem,5vw,3.7rem)}h1 span{display:block}h1 b{color:var(--noi
 @media(max-width:860px){.cab{padding-block:22px 20px}.azul{padding-bottom:96px}.heroi{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:22px 20px}.contagem{grid-template-columns:1fr 1fr}.contagem div:last-child{grid-column:1/-1}.aj{display:grid;grid-template-columns:1fr 1fr;gap:12px}.aj p{grid-column:1/-1}}
 </style><div class="azul"><div class="wrap"><header class="topo"><nav class="abas" id="abas" aria-label="Seções"><a href="#treino">Treino</a><a href="#evolucao">Evolução</a></nav><span id="msg" role="status">Carregando…</span></header>
 <section class="heroi" data-v="treino"><div><h1 id="h1"></h1><p class="sub">Cinco exercícios de segunda a sábado, com domingo de folga. Os números sobem sozinhos com o tempo.</p><div class="contagem" id="cont"></div>
-<div class="aj"><label for="wk">Estou na<select id="wk"></select></label><p>Toda semana sobe 2 repetições ou 5 segundos em cada exercício. A cada 4 semanas vem uma mais leve, e depois volta a subir.</p></div></div>
+<div class="aj"><p>As semanas avançam sozinhas. Toda semana sobe 2 repetições ou 5 segundos em cada exercício, e a cada 4 semanas vem uma mais leve.</p></div></div>
 <div class="lado"><div class="anel"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="146" fill="none" stroke="#0d2fae" stroke-width="24"/><circle id="arco" cx="160" cy="160" r="146" fill="none" stroke="#ffcf40" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><div id="rn"></div><div id="rt"></div></div><p id="cap"></p></div></section>
 <section class="cab" data-v="evolucao" hidden><h1>Sua evolução</h1><div class="contagem" id="seq"></div></section></div></div>
 <style>
@@ -126,8 +126,7 @@ const reg=(p,s)=>({s,r:soma(p,s),f:s.length>=total(p)});
 const txt=e=>e[1].length+' × '+e[1][0]+(e[2]=='s'?' s':'');const lado=e=>e[0]=='Prancha lateral'?' cada lado':'';
 const draw=()=>{const td=iso(new Date()),cw=semana(),today=(new Date().getDay()+6)%7;
  let ss=0,sd=0,dt=0;for(let d=0;d<7;d++){const q=plan(cw,d);ss+=total(q);sd+=Math.min(total(q),doneOf(cw,d).length);if(total(q)&&doneOf(cw,d).length>=total(q))dt++}
- const ops=Math.max(cw+1,8);if($('wk').options.length!=ops)$('wk').innerHTML=Array.from({length:ops},(_,i)=>`<option value="${i}">Semana ${i+1}</option>`).join('');
- $('wk').value=cw;$('wk').disabled=!ready;const hj=plan(cw,0);
+ const hj=plan(cw,0);
  const hp=plan(cw,today),ht=total(hp),hd=Math.min(ht,doneOf(cw,today).length);
  $('h1').innerHTML=`<span>Semana <b>${cw+1}</b>${leve(cw)?', mais leve':''}.</span><span>${!ht?'Hoje é folga.':hd>=ht?'Treino de hoje fechado.':`Faltam <b>${ht-hd}</b> séries hoje.`}</span>`;
  $('cont').innerHTML=[[`${dt} de 6`,'dias treinados nesta semana'],[hj.x[0][1][0]+' s',`de prancha nesta semana (começou em ${aj('Prancha').b} s)`],[leve(cw)?'Agora':'Semana '+(cw+4-cw%4),'próxima semana leve']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
@@ -189,7 +188,6 @@ on('tar',b=>{const t=b.dataset;if(t.c)return start(+t.c,t.n);const p=plan(W,D),s
  keepCfg();save(key(W,D),n.length?reg(p,n):null);if($(id))$(id).focus({preventScroll:true});if(add1&&n.length<total(p))start(+t.r,'Descanso')});
 $('ga').onclick=()=>{gw--;redraw()};$('gp').onclick=()=>{if(gw<0)gw++;redraw()};
 ['g1','g2'].forEach(g=>on(g,b=>{gk=b.dataset.k;redraw()}));
-$('wk').onchange=e=>{const w=+e.target.value;datas().forEach(k=>{if(!S[k].r)save(k,reg(planDe(k),S[k].s))});save('config',{start:iso(add(monday(),-7*w))});home();draw()};
 home();draw();mostra();
 
 /* conexão */
