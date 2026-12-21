@@ -53,7 +53,7 @@ h1{font-size:clamp(1.8rem,5vw,3.7rem)}h1 span{display:block}h1 b{color:var(--noi
 @media(max-width:600px){.abas{width:100%}.abas a{flex:1 1 auto;text-align:center;padding:11px 6px}#msg{width:100%;max-width:none;text-align:left}}
 @media(max-width:860px){.cab{padding-block:22px 20px}.azul{padding-bottom:96px}.heroi{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:22px 20px}.contagem{grid-template-columns:1fr 1fr}.contagem div:last-child{grid-column:1/-1}.aj{display:grid;grid-template-columns:1fr 1fr;gap:12px}.aj p{grid-column:1/-1}}
 </style><div class="azul"><div class="wrap"><header class="topo"><nav class="abas" id="abas" aria-label="Seções"><a href="#treino">Treino</a><a href="#evolucao">Evolução</a></nav><span id="msg" role="status">Carregando…</span></header>
-<section class="heroi" data-v="treino"><div><h1 id="h1"></h1><p class="sub">Cinco exercícios em dias alternados, com corrida no parque nos outros dias. Os números sobem sozinhos com o tempo.</p><div class="contagem" id="cont"></div>
+<section class="heroi" data-v="treino"><div><h1 id="h1"></h1><p class="sub">Cinco exercícios às terças, quintas e sábados. Segunda, quarta e sexta são de corrida, e domingo é folga. Os números sobem sozinhos com o tempo.</p><div class="contagem" id="cont"></div>
 <div class="aj"><p>As semanas avançam sozinhas. Toda semana sobe 2 repetições ou 5 segundos em cada exercício, e a cada 4 semanas vem uma mais leve.</p></div></div>
 <div class="lado"><div class="anel"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="146" fill="none" stroke="#0d2fae" stroke-width="24"/><circle id="arco" cx="160" cy="160" r="146" fill="none" stroke="#ffcf40" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><div id="rn"></div><div id="rt"></div></div><p id="cap"></p></div></section>
 <section class="cab" data-v="evolucao" hidden><h1>Sua evolução</h1><div class="contagem" id="seq"></div></section></div></div>
@@ -109,8 +109,8 @@ const valor=(n,w)=>{const a=aj(n);return Math.max(1,Math.min(a.b+a.i*nivel(w),Ma
 const plan=(n,d)=>{if(d==6)return{t:'Descanso',n:'Domingo é folga. O abdômen também cresce no descanso.',x:[]};
  return{t:leve(n)?'Semana leve':'Treino',n:leve(n)?'Semana leve: uma série a menos em cada exercício, para recuperar. Na próxima, os números voltam a subir.':'Pare a série se a lombar arquear. Execução boa vale mais que número.',
  x:EX.map(e=>{const a=aj(e);return[e,Array(Math.max(1,a.q-(leve(n)?1:0))).fill(valor(e,n)),a.u,45]})}};
-const A0='2026-12-22',treinoDia=k=>k<A0||diff(par(k),par(A0))%2==0;
-const CORRIDA={t:'Corrida',n:'Dia de corrida no parque para o cardio. Barra e abdômen descansam hoje.',x:[]};
+const A0='2026-12-22',dow=k=>(par(k).getDay()+6)%7,treinoDia=k=>k<A0||[1,3,5].includes(dow(k));
+const CORRIDA={t:'Corrida',n:'Dia de corrida no parque para o cardio. Barra e abdômen descansam hoje.',x:[],r:'dia de cardio no parque'},DESC={t:'Folga',n:'Domingo é folga: sem barra, sem abdômen e sem corrida. Descansar também faz parte.',x:[],r:'dia de descanso'};
 let S={},ready=false,store=null,local=false;const pend={},queue={};
 const LK='abs-v1',cfg=()=>S.config||{start:iso(monday())};
 const say=t=>$('msg').textContent=t;
@@ -123,7 +123,7 @@ let W=0,D=0;const home=()=>{W=semana();D=(new Date().getDay()+6)%7};
 const key=(w,d)=>iso(add(par(cfg().start),w*7+d));
 const total=p=>p.x.flatMap(e=>e[1]).length;
 const doneOf=(w,d)=>{const s=(S[key(w,d)]||{}).s;return Array.isArray(s)?s:[]};
-const planK=k=>{const n=diff(par(k),par(cfg().start));if(n<0)return{x:[]};if(k=='2026-12-21')return{t:'Descanso',n:'Hoje o abdômen descansa. Os treinos em dias alternados começam amanhã.',x:[]};if(k<A0)return plan(Math.floor(n/7),n%7);return treinoDia(k)?plan(Math.floor(n/7),0):CORRIDA};
+const planK=k=>{const n=diff(par(k),par(cfg().start));if(n<0)return{x:[]};if(k=='2026-12-21')return{t:'Descanso',n:'Hoje o abdômen descansa. Os treinos começam amanhã, terça.',x:[],r:'começa amanhã'};if(k<A0)return plan(Math.floor(n/7),n%7);return treinoDia(k)?plan(Math.floor(n/7),0):dow(k)==6?DESC:CORRIDA};
 const soma=(p,s)=>{const o={};p.x.forEach((e,i)=>e[1].forEach((v,j)=>{if(s.includes(i+'-'+j))o[e[0]]=(o[e[0]]||0)+v}));return o};
 const reg=(p,s)=>({s,r:soma(p,s),f:s.length>=total(p)});
 const txt=e=>e[1].length+' × '+e[1][0]+(e[2]=='s'?' s':'');const lado=e=>e[0]=='Prancha lateral'?' cada lado':'';
@@ -131,9 +131,9 @@ const draw=()=>{const td=iso(new Date()),cw=semana(),today=(new Date().getDay()+
  let ss=0,sd=0,dt=0,tw=0;for(let d=0;d<7;d++){const q=planK(key(cw,d));ss+=total(q);sd+=Math.min(total(q),doneOf(cw,d).length);if(total(q))tw++;if(total(q)&&doneOf(cw,d).length>=total(q))dt++}
  const hj=plan(cw,0);
  const hp=planK(td),ht=total(hp),hd=Math.min(ht,doneOf(cw,today).length);
- $('h1').innerHTML=`<span>Semana <b>${cw+1}</b>${leve(cw)?', mais leve':''}.</span><span>${!ht?(hp.t=='Corrida'?'Hoje é dia de corrida.':'Hoje é descanso.'):hd>=ht?'Treino de hoje fechado.':`Faltam <b>${ht-hd}</b> séries hoje.`}</span>`;
+ $('h1').innerHTML=`<span>Semana <b>${cw+1}</b>${leve(cw)?', mais leve':''}.</span><span>${!ht?(hp.t=='Corrida'?'Hoje é dia de corrida.':'Hoje é '+(hp.t=='Folga'?'folga.':'descanso.')):hd>=ht?'Treino de hoje fechado.':`Faltam <b>${ht-hd}</b> séries hoje.`}</span>`;
  $('cont').innerHTML=[[`${dt} de ${tw}`,'treinos feitos nesta semana'],[hj.x[0][1][0]+' s',`de prancha nesta semana (começou em ${aj('Prancha').b} s)`],[leve(cw)?'Agora':'Semana '+(cw+4-cw%4),'próxima semana leve']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
-  $('arco').setAttribute('stroke-dasharray',(ht?hd/ht*100:0)+' 100');$('arco').style.opacity=hd?1:0;$('rn').textContent=ht?hd+'/'+ht:hp.t;$('rt').textContent=ht?(hd==ht?'abdômen de hoje fechado':'séries de hoje'):hp.t=='Corrida'?'dia de cardio no parque':'começa amanhã';$('cap').textContent=Math.round(sd/ss*100)+'% da semana concluído';
+  $('arco').setAttribute('stroke-dasharray',(ht?hd/ht*100:0)+' 100');$('arco').style.opacity=hd?1:0;$('rn').textContent=ht?hd+'/'+ht:hp.t;$('rt').textContent=ht?(hd==ht?'abdômen de hoje fechado':'séries de hoje'):(hp.r||'dia de descanso');$('cap').textContent=Math.round(sd/ss*100)+'% da semana concluído';
  const p=planK(key(W,D)),dn=doneOf(W,D),tot=total(p),k=key(W,D);
  $('dT').textContent=k==td?'O que fazer hoje, '+DN[D].toLowerCase():DN[D]+', '+br(par(k));
  $('dS').textContent=`Semana ${W+1}. `+(tot?`${Math.min(dn.length,tot)} de ${tot} séries feitas. Marque cada uma ao terminar.`:p.t=='Corrida'?'Dia de corrida no parque. Sem abdômen neste dia.':p.n);
