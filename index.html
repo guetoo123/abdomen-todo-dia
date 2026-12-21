@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abdômen todo dia</title>
-<meta name="claude:search" content="Treino diário de abdômen em português: prancha, abdominal curto, elevação de pernas, toque no calcanhar e prancha lateral, de segunda a sábado, com números que sobem toda semana. A pessoa marca as séries, usa o cronômetro e acompanha a evolução em gráficos. Visual esportivo em azul, branco e amarelo. Também: abs tracker, core.">
+<meta name="claude:search" content="Treino diário de abdômen em português: prancha, abdominal curto, elevação de pernas, toque no calcanhar e prancha lateral, em dias alternados, com corrida nos outros dias, com números que sobem toda semana. A pessoa marca as séries, usa o cronômetro e acompanha a evolução em gráficos. Visual esportivo em azul, branco e amarelo. Também: abs tracker, core. Treinos em dias alternados, com dias de corrida.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='8' fill='%23ffcf40'/%3E%3Cpath d='M7 12h20M12 12v11M22 12v11' stroke='%230b1840' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#1440d8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
@@ -53,7 +53,7 @@ h1{font-size:clamp(1.8rem,5vw,3.7rem)}h1 span{display:block}h1 b{color:var(--noi
 @media(max-width:600px){.abas{width:100%}.abas a{flex:1 1 auto;text-align:center;padding:11px 6px}#msg{width:100%;max-width:none;text-align:left}}
 @media(max-width:860px){.cab{padding-block:22px 20px}.azul{padding-bottom:96px}.heroi{grid-template-columns:minmax(0,1fr);gap:34px;padding-block:22px 20px}.contagem{grid-template-columns:1fr 1fr}.contagem div:last-child{grid-column:1/-1}.aj{display:grid;grid-template-columns:1fr 1fr;gap:12px}.aj p{grid-column:1/-1}}
 </style><div class="azul"><div class="wrap"><header class="topo"><nav class="abas" id="abas" aria-label="Seções"><a href="#treino">Treino</a><a href="#evolucao">Evolução</a></nav><span id="msg" role="status">Carregando…</span></header>
-<section class="heroi" data-v="treino"><div><h1 id="h1"></h1><p class="sub">Cinco exercícios de segunda a sábado, com domingo de folga. Os números sobem sozinhos com o tempo.</p><div class="contagem" id="cont"></div>
+<section class="heroi" data-v="treino"><div><h1 id="h1"></h1><p class="sub">Cinco exercícios em dias alternados, com corrida no parque nos outros dias. Os números sobem sozinhos com o tempo.</p><div class="contagem" id="cont"></div>
 <div class="aj"><p>As semanas avançam sozinhas. Toda semana sobe 2 repetições ou 5 segundos em cada exercício, e a cada 4 semanas vem uma mais leve.</p></div></div>
 <div class="lado"><div class="anel"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="146" fill="none" stroke="#0d2fae" stroke-width="24"/><circle id="arco" cx="160" cy="160" r="146" fill="none" stroke="#ffcf40" stroke-width="24" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><div id="rn"></div><div id="rt"></div></div><p id="cap"></p></div></section>
 <section class="cab" data-v="evolucao" hidden><h1>Sua evolução</h1><div class="contagem" id="seq"></div></section></div></div>
@@ -61,7 +61,7 @@ h1{font-size:clamp(1.8rem,5vw,3.7rem)}h1 span{display:block}h1 b{color:var(--noi
 main.wrap{margin-top:-84px;padding-bottom:90px;position:relative}
 .painel{background:var(--papel);border-radius:28px;box-shadow:0 18px 50px -22px rgba(11,24,64,.38);padding:clamp(22px,3.4vw,40px)}
 .tt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 24px}
-.pil{display:flex;gap:6px;flex-wrap:wrap}.pil button{border:0;background:var(--fundo);border-radius:13px;min-height:44px;padding:8px 15px;font-weight:700;font-size:.93rem}.pil button:hover{background:var(--gelo)}.pil .hj{box-shadow:inset 0 0 0 2px var(--azul)}.pil [aria-pressed=true]{background:var(--azul)!important;color:#fff}
+.pil{display:flex;gap:6px;flex-wrap:wrap}.pil button{border:0;background:var(--fundo);border-radius:13px;min-height:44px;padding:8px 15px;font-weight:700;font-size:.93rem}.pil button:hover{background:var(--gelo)}.pil .hj{box-shadow:inset 0 0 0 2px var(--azul)}.pil [aria-pressed=true]{background:var(--azul)!important;color:#fff}.pil button small{display:block;font-size:.78rem;font-weight:600;opacity:.8;margin-top:2px}.pil .off{opacity:.6}.pil .off[aria-pressed=true]{opacity:1}
 .tarefas{list-style:none;margin:28px 0 0;padding:0}
 .tarefas li{display:grid;grid-template-columns:48px 118px 1fr;gap:18px;padding:24px 0;border-top:1px solid var(--linha)}
 .tk{width:48px;height:48px;border-radius:15px;border:2px solid #8e97ad;background:#fff;color:transparent;font-size:1.15rem;font-weight:800;padding:0;transition:background .2s}.tk:hover{border-color:var(--azul);color:var(--azul)}.tk[aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:var(--noite)}
@@ -109,6 +109,8 @@ const valor=(n,w)=>{const a=aj(n);return Math.max(1,Math.min(a.b+a.i*nivel(w),Ma
 const plan=(n,d)=>{if(d==6)return{t:'Descanso',n:'Domingo é folga. O abdômen também cresce no descanso.',x:[]};
  return{t:leve(n)?'Semana leve':'Treino',n:leve(n)?'Semana leve: uma série a menos em cada exercício, para recuperar. Na próxima, os números voltam a subir.':'Pare a série se a lombar arquear. Execução boa vale mais que número.',
  x:EX.map(e=>{const a=aj(e);return[e,Array(Math.max(1,a.q-(leve(n)?1:0))).fill(valor(e,n)),a.u,45]})}};
+const A0='2026-12-22',treinoDia=k=>k<A0||diff(par(k),par(A0))%2==0;
+const CORRIDA={t:'Corrida',n:'Dia de corrida no parque para o cardio. Barra e abdômen descansam hoje.',x:[]};
 let S={},ready=false,store=null,local=false;const pend={},queue={};
 const LK='abs-v1',cfg=()=>S.config||{start:iso(monday())};
 const say=t=>$('msg').textContent=t;
@@ -121,24 +123,25 @@ let W=0,D=0;const home=()=>{W=semana();D=(new Date().getDay()+6)%7};
 const key=(w,d)=>iso(add(par(cfg().start),w*7+d));
 const total=p=>p.x.flatMap(e=>e[1]).length;
 const doneOf=(w,d)=>{const s=(S[key(w,d)]||{}).s;return Array.isArray(s)?s:[]};
+const planK=k=>{const n=diff(par(k),par(cfg().start));if(n<0)return{x:[]};if(k=='2026-12-21')return{t:'Descanso',n:'Hoje o abdômen descansa. Os treinos em dias alternados começam amanhã.',x:[]};if(k<A0)return plan(Math.floor(n/7),n%7);return treinoDia(k)?plan(Math.floor(n/7),0):CORRIDA};
 const soma=(p,s)=>{const o={};p.x.forEach((e,i)=>e[1].forEach((v,j)=>{if(s.includes(i+'-'+j))o[e[0]]=(o[e[0]]||0)+v}));return o};
 const reg=(p,s)=>({s,r:soma(p,s),f:s.length>=total(p)});
 const txt=e=>e[1].length+' × '+e[1][0]+(e[2]=='s'?' s':'');const lado=e=>e[0]=='Prancha lateral'?' cada lado':'';
 const draw=()=>{const td=iso(new Date()),cw=semana(),today=(new Date().getDay()+6)%7;
- let ss=0,sd=0,dt=0;for(let d=0;d<7;d++){const q=plan(cw,d);ss+=total(q);sd+=Math.min(total(q),doneOf(cw,d).length);if(total(q)&&doneOf(cw,d).length>=total(q))dt++}
+ let ss=0,sd=0,dt=0,tw=0;for(let d=0;d<7;d++){const q=planK(key(cw,d));ss+=total(q);sd+=Math.min(total(q),doneOf(cw,d).length);if(total(q))tw++;if(total(q)&&doneOf(cw,d).length>=total(q))dt++}
  const hj=plan(cw,0);
- const hp=plan(cw,today),ht=total(hp),hd=Math.min(ht,doneOf(cw,today).length);
- $('h1').innerHTML=`<span>Semana <b>${cw+1}</b>${leve(cw)?', mais leve':''}.</span><span>${!ht?'Hoje é folga.':hd>=ht?'Treino de hoje fechado.':`Faltam <b>${ht-hd}</b> séries hoje.`}</span>`;
- $('cont').innerHTML=[[`${dt} de 6`,'dias treinados nesta semana'],[hj.x[0][1][0]+' s',`de prancha nesta semana (começou em ${aj('Prancha').b} s)`],[leve(cw)?'Agora':'Semana '+(cw+4-cw%4),'próxima semana leve']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
-  $('arco').setAttribute('stroke-dasharray',(ht?hd/ht*100:0)+' 100');$('arco').style.opacity=hd?1:0;$('rn').textContent=ht?hd+'/'+ht:'Folga';$('rt').textContent=ht?(hd==ht?'abdômen de hoje fechado':'séries de hoje'):'hoje é descanso';$('cap').textContent=Math.round(sd/ss*100)+'% da semana concluído';
- const p=plan(W,D),dn=doneOf(W,D),tot=total(p),k=key(W,D);
+ const hp=planK(td),ht=total(hp),hd=Math.min(ht,doneOf(cw,today).length);
+ $('h1').innerHTML=`<span>Semana <b>${cw+1}</b>${leve(cw)?', mais leve':''}.</span><span>${!ht?(hp.t=='Corrida'?'Hoje é dia de corrida.':'Hoje é descanso.'):hd>=ht?'Treino de hoje fechado.':`Faltam <b>${ht-hd}</b> séries hoje.`}</span>`;
+ $('cont').innerHTML=[[`${dt} de ${tw}`,'treinos feitos nesta semana'],[hj.x[0][1][0]+' s',`de prancha nesta semana (começou em ${aj('Prancha').b} s)`],[leve(cw)?'Agora':'Semana '+(cw+4-cw%4),'próxima semana leve']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+  $('arco').setAttribute('stroke-dasharray',(ht?hd/ht*100:0)+' 100');$('arco').style.opacity=hd?1:0;$('rn').textContent=ht?hd+'/'+ht:hp.t;$('rt').textContent=ht?(hd==ht?'abdômen de hoje fechado':'séries de hoje'):hp.t=='Corrida'?'dia de cardio no parque':'começa amanhã';$('cap').textContent=Math.round(sd/ss*100)+'% da semana concluído';
+ const p=planK(key(W,D)),dn=doneOf(W,D),tot=total(p),k=key(W,D);
  $('dT').textContent=k==td?'O que fazer hoje, '+DN[D].toLowerCase():DN[D]+', '+br(par(k));
- $('dS').textContent=`Semana ${W+1}. `+(tot?`${Math.min(dn.length,tot)} de ${tot} séries feitas. Marque cada uma ao terminar.`:'Sem abdômen neste dia.');
- $('dias').innerHTML=DS.map((n,i)=>{const h=key(W,i)==td,t=total(plan(W,i)),f=t&&doneOf(W,i).length>=t;return`<button id="d${i}" data-d="${i}" class="${h?'hj':''}" aria-label="${DN[i]}${h?', hoje':''}${f?', concluído':''}" aria-pressed="${i==D}">${n}${f?' ✓':''}</button>`}).join('');
+ $('dS').textContent=`Semana ${W+1}. `+(tot?`${Math.min(dn.length,tot)} de ${tot} séries feitas. Marque cada uma ao terminar.`:p.t=='Corrida'?'Dia de corrida no parque. Sem abdômen neste dia.':p.n);
+ $('dias').innerHTML=DS.map((n,i)=>{const h=key(W,i)==td,q=planK(key(W,i)),t=total(q),f=t&&doneOf(W,i).length>=t;return`<button id="d${i}" data-d="${i}" class="${h?'hj':''} ${t?'':'off'}" aria-label="${DN[i]}, ${t?'abdômen':q.t.toLowerCase()}${h?', hoje':''}${f?', concluído':''}" aria-pressed="${i==D}">${n}${f?' ✓':''}<small>${t?'Abdômen':q.t}</small></button>`}).join('');
  $('tar').innerHTML=p.x.map((e,i)=>{const ok=e[1].every((_,j)=>dn.includes(i+'-'+j));return`<li><button class="tk" id="k${i}" data-k="${i}" aria-pressed="${ok}" aria-label="Marcar ${e[0]} como feito" ${ready?'':'disabled'}>✔</button><div class="vol">${txt(e)}</div><div><h3>${e[0]}${lado(e)}</h3><p>${HOW[e[0]]} Descanso de ${e[3]} s entre as séries.</p><div class="ser">${e[1].map((r,j)=>`<button id="s${i}-${j}" data-s="${i}-${j}" data-r="${e[3]}" aria-pressed="${dn.includes(i+'-'+j)}" ${ready?'':'disabled'}>${j+1}ª: ${r} ${e[2]=='s'?'s':'reps'}${e[0]=='Prancha lateral'?' × 2':''}</button>`).join('')}${e[2]=='s'?`<button class="cr" id="c${i}" data-c="${e[1][0]}" data-n="${e[0]}">Cronometrar ${e[1][0]} s${lado(e)}</button>`:''}</div></div></li>`}).join('');
  $('nota').textContent=p.n;ajDraw();extra()};
 const CO={'Abdominal curto':'#2459ee','Elevação de pernas':'#d97a00','Toque no calcanhar':'#c2337a','Prancha':'#7a4fd0','Prancha lateral':'#1292a6'},RP=['Abdominal curto','Elevação de pernas','Toque no calcanhar'],TP=['Prancha','Prancha lateral'];
-const planDe=k=>{const n=diff(par(k),par(cfg().start));return n<0?{x:[]}:plan(Math.floor(n/7),n%7)};
+const planDe=k=>planK(k);
 const datas=()=>Object.keys(S).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(S[k].s)).sort();
 const feito=k=>S[k]&&Array.isArray(S[k].s)?(S[k].r||soma(planDe(k),S[k].s)):{},fechou=k=>!!S[k]&&Array.isArray(S[k].s)&&(S[k].f??S[k].s.length>=total(planDe(k)));
 let gw=0,gk=null;
@@ -182,7 +185,7 @@ A('[data-t]').forEach(b=>b.onclick=()=>start(+b.dataset.t,'Descanso'));
 
 const keepCfg=()=>{if(!S.config)save('config',cfg())},on=(i,f)=>$(i).onclick=e=>{const b=e.target.closest('button');if(b)f(b)};
 on('dias',b=>{D=+b.dataset.d;redraw()});
-on('tar',b=>{const t=b.dataset;if(t.c)return start(+t.c,t.n);const p=plan(W,D),s=doneOf(W,D),id=b.id;let n,add1=false;
+on('tar',b=>{const t=b.dataset;if(t.c)return start(+t.c,t.n);const p=planK(key(W,D)),s=doneOf(W,D),id=b.id;let n,add1=false;
  if(t.k){const all=p.x[+t.k][1].map((_,j)=>t.k+'-'+j),ok=all.every(x=>s.includes(x));n=s.filter(x=>!all.includes(x));if(!ok)n=n.concat(all)}
  else{add1=!s.includes(t.s);n=add1?[...s,t.s]:s.filter(x=>x!=t.s)}
  keepCfg();save(key(W,D),n.length?reg(p,n):null);if($(id))$(id).focus({preventScroll:true});if(add1&&n.length<total(p))start(+t.r,'Descanso')});
